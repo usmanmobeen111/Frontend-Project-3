@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium FAQ Accordion</title>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Plus/Minus Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>Frequently Asked Questions</h1>
+            <p>Everything you need to know about our services and design philosophy.</p>
+        </header>
+
+        <div class="accordion">
+            <div class="accordion-item">
+                <button class="accordion-header" id="question1" aria-expanded="false" aria-controls="answer1">
+                    <span>What is Web Development?</span>
+                    <i class="fas fa-plus"></i>
+                </button>
+                <div class="accordion-content" id="answer1" role="region" aria-labelledby="question1">
+                    <div class="content-inner">
+                        <p>Web development involves creating and maintaining websites to ensure they work efficiently
+                            and provide a great user experience. It encompasses everything from markup and coding to
+                            network security configuration and content management system development.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <button class="accordion-header" id="question2" aria-expanded="false" aria-controls="answer2">
+                    <span>Why is Responsive Design essential?</span>
+                    <i class="fas fa-plus"></i>
+                </button>
+                <div class="accordion-content" id="answer2" role="region" aria-labelledby="question2">
+                    <div class="content-inner">
+                        <p>Responsive design ensures that a website looks and functions perfectly across all devices,
+                            from desktops to smartphones. This adaptability is crucial in today's mobile-first world,
+                            improving user accessibility and SEO rankings.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <button class="accordion-header" id="question3" aria-expanded="false" aria-controls="answer3">
+                    <span>What is the role of CSS in UI design?</span>
+                    <i class="fas fa-plus"></i>
+                </button>
+                <div class="accordion-content" id="answer3" role="region" aria-labelledby="question3">
+                    <div class="content-inner">
+                        <p>CSS is used to style and layout web pages, including altering the font, color, size, and
+                            spacing of content. It enables complex design implementations like glassmorphism,
+                            animations, and grid layouts that make a site visually stunning.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <button class="accordion-header" id="question4" aria-expanded="false" aria-controls="answer4">
+                    <span>How do animations improve UX?</span>
+                    <i class="fas fa-plus"></i>
+                </button>
+                <div class="accordion-content" id="answer4" role="region" aria-labelledby="question4">
+                    <div class="content-inner">
+                        <p>Animations can guide users, provide feedback, and make the interface feel more alive and
+                            engaging. Subtle micro-animations, like those in this accordion, reduce cognitive load and
+                            indicate changes in state clearly.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.querySelectorAll('.accordion-header').forEach(button => {
+            button.addEventListener('click', () => {
+                const accordionItem = button.parentElement;
+                const isOpen = accordionItem.classList.contains('active');
+
+                // Close all other items
+                document.querySelectorAll('.accordion-item').forEach(item => {
+                    item.classList.remove('active');
+                    item.querySelector('.accordion-header').setAttribute('aria-expanded', 'false');
+                    item.querySelector('i').classList.replace('fa-minus', 'fa-plus');
+                });
+
+                // Toggle current item
+                if (!isOpen) {
+                    accordionItem.classList.add('active');
+                    button.setAttribute('aria-expanded', 'true');
+                    button.querySelector('i').classList.replace('fa-plus', 'fa-minus');
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
